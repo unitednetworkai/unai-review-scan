@@ -1,0 +1,17 @@
+{
+  "name": "unai-review-scan",
+  "version": "1.0.0",
+  "description": "Count /review QR scans and NFC taps in the studio's Umami without touching the redirect. Shared by United Network AI client sites.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "default": "./src/index.js" }
+  },
+  "files": ["src"],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "engines": { "node": ">=20" }
+}
