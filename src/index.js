@@ -20,16 +20,22 @@ const TIMEOUT_MS = 4000;
  * @param {string} pathname
  * @param {readonly string[]} [paths]
  */
-export function isReviewPath(pathname, paths = DEFAULT_PATHS) {
-  let p = pathname;
+function normalisePath(path) {
+  let p = path;
   try {
-    p = decodeURIComponent(pathname);
+    p = decodeURIComponent(path);
   } catch {
-    // a malformed escape is simply not a review path match on its decoded form
+    // a malformed escape stays as written and simply matches nothing decoded
   }
-  p = p.toLowerCase();
+  p = p.normalize('NFC').toLowerCase();
   if (p.length > 1 && p.endsWith('/')) p = p.slice(0, -1);
-  return paths.some((candidate) => candidate.toLowerCase() === p);
+  return p;
+}
+
+export function isReviewPath(pathname, paths = DEFAULT_PATHS) {
+  const p = normalisePath(pathname);
+  // Candidates get the SAME normalisation: a site may list '/rese%C3%B1a' or '/reseña'.
+  return paths.some((candidate) => normalisePath(candidate) === p);
 }
 
 /**

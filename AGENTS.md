@@ -7,7 +7,7 @@
 
 ## Commands
 ```bash
-npm test    # node --test; 20 tests, 11 NEGATIVE
+npm test    # node --test; 22 tests, 12 NEGATIVE
 ```
 
 ## What it does
@@ -16,7 +16,7 @@ npm test    # node --test; 20 tests, 11 NEGATIVE
 
 ## Proven 2026-11-28
 - Umami v3.1.0 (the deployed version) honours `payload.ip`/`payload.userAgent`: a probe stored `/review`, country US from the forwarded IP, device mobile/iOS, language es-MX. Probe event + session deleted.
-- 24 mutants killed (host, DNT, GPC, prefetch, method, no-UA, catch, trailing slash, case, IP priority, explicit IP, UA header, config, path gate, pageview-not-event, 3xx status, https, Google host, g.page, response gate, same-response, /es paths). Two survivors are equivalent by design: the `!loc` and `typeof waitUntil` checks are duplicated by the surrounding try/catch.
+- 24 mutants killed (host, DNT, GPC, prefetch, method, no-UA, catch, trailing slash, case, IP priority, explicit IP, UA header, config, path gate, pageview-not-event, 3xx status, https, Google host, g.page, response gate, same-response, /es paths). v1.0.1 (2026-11-28): candidates in `paths` get the same normalisation as the request path (decode, NFC, case, trailing slash). Found in the Tezel rollout, where `paths: ['/rese%C3%B1a']` never matched; 4 more mutants killed. Two survivors are equivalent by design: the `!loc` and `typeof waitUntil` checks are duplicated by the surrounding try/catch.
 
 ## Rules
 - The published analytics notice v1 promises DNT records nothing — the DNT skip is a legal promise, not a nicety.

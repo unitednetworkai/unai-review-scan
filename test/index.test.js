@@ -215,3 +215,17 @@ test('NEGATIVE: countReviewRedirect never throws, even with no waitUntil or brok
   assert.equal(countReviewRedirect(req('https://example.com/review'), res, () => {}, null), res);
   assert.equal(countReviewRedirect(req('https://example.com/review'), res, () => { throw new Error('x'); }, { websiteId: ID, hosts: HOSTS, fetch: fakeFetch() }), res);
 });
+
+test('custom paths match whether the site lists them encoded, decoded or with a slash', () => {
+  for (const listed of ['/rese%C3%B1a', '/reseña', '/RESE%C3%91A/', '/resen\u0303a']) {
+    for (const asked of ['/reseña', '/rese%C3%B1a', '/rese%C3%B1a/']) {
+      assert.equal(isReviewPath(asked, [listed]), true, `${asked} vs ${listed}`);
+    }
+  }
+});
+
+test('NEGATIVE: an encoded candidate still refuses look-alikes', () => {
+  assert.equal(isReviewPath('/resena', ['/rese%C3%B1a']), false, 'n is not ñ');
+  assert.equal(isReviewPath('/rese%C3%B1as', ['/rese%C3%B1a']), false);
+  assert.equal(isReviewPath('/review', ['/%E0%A4%A']), false, 'malformed candidate matches nothing');
+});
